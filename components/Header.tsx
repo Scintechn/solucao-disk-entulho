@@ -46,8 +46,8 @@ export function Header() {
         </Container>
       </div>
 
-      {/* Main header - RED/ORANGE background (like Itapuan) */}
-      <div className="bg-gradient-to-r from-red-700 to-orange-600 py-4">
+      {/* Main header - white background with shadow */}
+      <div className="bg-white shadow-md py-4">
         <Container className="flex items-center justify-between">
           {/* Logo - LARGE and prominent */}
           <a href="/" className="flex-shrink-0 hover:opacity-90 transition-opacity">
@@ -59,7 +59,7 @@ export function Header() {
                 viewBox="0 0 64 64"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="text-white"
+                className="text-orange-600"
                 style={{ transform: "rotate(-15deg)" }}
               >
                 <g fill="currentColor">
@@ -78,8 +78,8 @@ export function Header() {
 
               {/* Name - single line, large */}
               <div className="flex items-baseline gap-1 leading-tight">
-                <span className="font-black text-white text-2xl">SOLUÇÃO</span>
-                <span className="font-bold text-orange-100 text-lg">DISK ENTULHO</span>
+                <span className="font-black text-slate-900 text-2xl">SOLUÇÃO</span>
+                <span className="font-bold text-orange-600 text-lg">DISK ENTULHO</span>
               </div>
             </div>
           </a>
@@ -88,7 +88,7 @@ export function Header() {
           <div className="flex items-center gap-4">
             <a
               href={`tel:${business.phone.landline.href.split(":")[1]}`}
-              className="hidden lg:flex items-center gap-2 text-white hover:text-orange-100 transition-colors"
+              className="hidden lg:flex items-center gap-2 text-slate-900 hover:text-orange-600 transition-colors"
               title="Ligar"
             >
               <Phone size={18} />

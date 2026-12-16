@@ -13,6 +13,7 @@ import {
   Star,
   ArrowRight,
   MessageCircle,
+  RefreshCw,
   Zap,
   Hammer,
   AlertTriangle,
@@ -123,16 +124,27 @@ export default async function Page({
             Rápido, fácil e confiável. Assim funciona.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {t.home.howItWorks.steps.map((step, idx) => (
-              <div key={idx} className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-orange-600 text-white rounded-full mb-4 text-lg font-bold">
-                  {step.number}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {t.home.howItWorks.steps.map((step, idx) => {
+              const StepIcon = [MessageCircle, Truck, RefreshCw][idx];
+              return (
+                <div
+                  key={idx}
+                  className="relative bg-white rounded-xl p-8 shadow-md border-t-4 border-orange-600 text-center flex flex-col items-center"
+                >
+                  <span className="absolute top-4 right-5 text-sm font-bold text-orange-600/40">
+                    0{step.number}
+                  </span>
+                  <div className="bg-orange-100 w-14 h-14 rounded-full flex items-center justify-center mb-5">
+                    <StepIcon className="w-7 h-7 text-orange-600" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-3 leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{step.description}</p>
                 </div>
-                <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                <p className="text-slate-600">{step.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </Section>
