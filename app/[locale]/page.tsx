@@ -43,15 +43,17 @@ export default async function Page({
         py="lg"
         className="relative overflow-hidden min-h-[500px] sm:min-h-[600px] flex items-center"
       >
-        {/* Background image layer */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900">
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(155,44,44,0.9)_0%,rgba(155,44,44,0.7)_50%,rgba(31,35,40,0.9)_100%)]" />
-        </div>
+        {/* Truck photo background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/truck-orange.jpg')",
+            backgroundPosition: "center right",
+          }}
+        />
 
-        {/* Decorative truck silhouette / element (could be replaced with actual image) */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-20 text-orange-600 pointer-events-none hidden lg:block">
-          <Truck size={500} />
-        </div>
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-slate-900/40" />
 
         <Container className="relative z-10">
           <div className="max-w-3xl">
@@ -143,10 +145,14 @@ export default async function Page({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Service 1: Container */}
             <div className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
-              {/* Image placeholder — will be replaced with actual truck photo */}
-              <div className="relative h-64 bg-gradient-to-br from-orange-500 to-orange-700 overflow-hidden flex items-center justify-center">
-                <Truck size={120} className="text-orange-200 opacity-50" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60" />
+              {/* Image with overlay */}
+              <div
+                className="relative h-64 bg-cover bg-center overflow-hidden"
+                style={{
+                  backgroundImage: "url('/truck-orange.jpg')",
+                }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent" />
               </div>
 
               <div className="p-8 bg-white relative z-10">
@@ -180,9 +186,9 @@ export default async function Page({
 
             {/* Service 2: Mobile */}
             <div className="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
-              {/* Image placeholder — will be replaced with actual truck photo */}
-              <div className="relative h-64 bg-gradient-to-br from-blue-500 to-blue-700 overflow-hidden flex items-center justify-center">
-                <Truck size={120} className="text-blue-200 opacity-50" />
+              {/* Gradient background for mobile service */}
+              <div className="relative h-64 bg-gradient-to-br from-blue-600 to-orange-600 overflow-hidden flex items-center justify-center">
+                <Truck size={120} className="text-white opacity-40" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60" />
               </div>
 
@@ -265,72 +271,6 @@ export default async function Page({
         </Container>
       </Section>
 
-      {/* Pricing — High-impact visual */}
-      <Section bg="white" py="lg" className="bg-gradient-to-b from-slate-50 to-white">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            {/* Pricing card - premium design */}
-            <div className="relative">
-              {/* Background accent */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-red-700 rounded-2xl opacity-20 blur-xl" />
-
-              <div className="relative bg-white rounded-2xl shadow-2xl overflow-hidden border-2 border-orange-200">
-                {/* Top accent stripe */}
-                <div className="h-2 bg-gradient-to-r from-orange-600 to-red-700" />
-
-                <div className="p-8 sm:p-12 text-center">
-                  <h2 className="text-3xl sm:text-4xl font-bold mb-2 text-slate-900">
-                    {t.home.pricing.title}
-                  </h2>
-
-                  <div className="my-8">
-                    <p className="text-slate-600 text-lg mb-2">
-                      {t.home.pricing.startingFrom}
-                    </p>
-                    <p className="text-6xl sm:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-700">
-                      {t.home.pricing.price}
-                    </p>
-                    <p className="text-slate-600 mt-3">Por dia ou locação com prazo</p>
-                  </div>
-
-                  {/* Divider */}
-                  <div className="border-t-2 border-slate-200 my-8" />
-
-                  {/* Payment methods */}
-                  <div>
-                    <h3 className="font-bold text-lg mb-6 text-slate-900">
-                      {t.home.pricing.payment.label}
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      {t.home.pricing.payment.methods.map((method, idx) => (
-                        <div
-                          key={idx}
-                          className="flex flex-col items-center gap-2 p-4 bg-slate-50 rounded-lg border border-slate-200"
-                        >
-                          <CheckCircle size={24} className="text-green-600" />
-                          <span className="font-medium text-slate-900">{method}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* CTA */}
-                  <Button
-                    variant="whatsapp"
-                    size="lg"
-                    href={whatsappQuoteLink()}
-                    external
-                    className="mt-8 w-full sm:w-auto"
-                  >
-                    Pedir orçamento agora
-                    <ArrowRight size={20} />
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
 
       {/* Why us — Competitive advantage */}
       <Section bg="none" py="lg" className="bg-slate-900">
