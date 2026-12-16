@@ -50,7 +50,7 @@ export function Header() {
       <Container className="py-3 flex items-center justify-between">
         {/* Logo */}
         <a href="/" className="flex-shrink-0 hover:opacity-80 transition-opacity">
-          <Logo size="md" variant="full" />
+          <Logo size="md" variant="horizontal" />
         </a>
 
         {/* Mobile: Just WhatsApp button, Desktop: Phone + WhatsApp */}
