@@ -76,10 +76,10 @@ export function Header() {
                 </g>
               </svg>
 
-              {/* Name - LARGE like competitor */}
-              <div className="flex flex-col gap-0 leading-tight">
+              {/* Name - single line, large */}
+              <div className="flex items-baseline gap-1 leading-tight">
                 <span className="font-black text-white text-2xl">SOLUÇÃO</span>
-                <span className="font-bold text-orange-100 text-sm">DISK ENTULHO</span>
+                <span className="font-bold text-orange-100 text-lg">DISK ENTULHO</span>
               </div>
             </div>
           </a>
