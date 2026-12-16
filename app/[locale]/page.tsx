@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/Button";
 import {
   Truck,
   CheckCircle,
-  XCircle,
   MapPin,
   Clock,
   Phone,
@@ -15,6 +14,10 @@ import {
   ArrowRight,
   MessageCircle,
   Zap,
+  Hammer,
+  AlertTriangle,
+  Trash2,
+  Leaf,
 } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -224,49 +227,78 @@ export default async function Page({
         </Container>
       </Section>
 
-      {/* What fits */}
+      {/* Use Cases — What we help with */}
       <Section bg="slate" py="lg">
         <Container>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-12 text-center text-red-700">
-            {t.home.whatFits.title}
-          </h2>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-slate-900">
+              Projetos que atendemos
+            </h2>
+            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+              De pequenos limpezas a grandes demolições — temos a solução certa para você
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-xl font-bold text-green-700 mb-6 flex items-center gap-2">
-                <CheckCircle size={24} />
-                Pode ir
-              </h3>
-              <ul className="space-y-3">
-                {t.home.whatFits.canGo.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle
-                      size={20}
-                      className="text-green-600 flex-shrink-0 mt-1"
-                    />
-                    <span className="text-slate-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Use Case 1: Renovations */}
+            <div className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow border-t-4 border-orange-600">
+              <div className="bg-orange-100 w-14 h-14 rounded-lg flex items-center justify-center mb-4">
+                <Hammer className="w-7 h-7 text-orange-600" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Reformas</h3>
+              <p className="text-slate-600 text-sm">
+                Sobra de materiais, tijolos, blocos, gesso — entulho de obra limpo
+              </p>
             </div>
 
-            <div>
-              <h3 className="text-xl font-bold text-red-700 mb-6 flex items-center gap-2">
-                <XCircle size={24} />
-                Não pode ir
-              </h3>
-              <ul className="space-y-3">
-                {t.home.whatFits.cannotGo.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <XCircle
-                      size={20}
-                      className="text-red-600 flex-shrink-0 mt-1"
-                    />
-                    <span className="text-slate-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
+            {/* Use Case 2: Demolition */}
+            <div className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow border-t-4 border-red-700">
+              <div className="bg-red-100 w-14 h-14 rounded-lg flex items-center justify-center mb-4">
+                <AlertTriangle className="w-7 h-7 text-red-700" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Demolição</h3>
+              <p className="text-slate-600 text-sm">
+                Retirada de debris de estruturas inteiras — volume grande, sem problema
+              </p>
             </div>
+
+            {/* Use Case 3: Cleanup */}
+            <div className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow border-t-4 border-blue-600">
+              <div className="bg-blue-100 w-14 h-14 rounded-lg flex items-center justify-center mb-4">
+                <Trash2 className="w-7 h-7 text-blue-600" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Limpeza</h3>
+              <p className="text-slate-600 text-sm">
+                Arrumação de terreno, entulho acumulado — retiramos tudo rápido
+              </p>
+            </div>
+
+            {/* Use Case 4: Landscaping */}
+            <div className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow border-t-4 border-green-600">
+              <div className="bg-green-100 w-14 h-14 rounded-lg flex items-center justify-center mb-4">
+                <Leaf className="w-7 h-7 text-green-600" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Paisagismo</h3>
+              <p className="text-slate-600 text-sm">
+                Terra, restos de poda, areia — tudo transportado e descartado certo
+              </p>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="text-center mt-12">
+            <p className="text-slate-600 mb-6">
+              Seu projeto é diferente? <span className="font-semibold text-slate-900">Converse com a gente pelo WhatsApp</span>
+            </p>
+            <Button
+              variant="whatsapp"
+              size="lg"
+              href={whatsappQuoteLink()}
+              external
+            >
+              <MessageCircle size={20} />
+              Descrever meu projeto
+            </Button>
           </div>
         </Container>
       </Section>

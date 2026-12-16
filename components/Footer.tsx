@@ -17,14 +17,9 @@ export function Footer() {
       <Container className="py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-orange-600 rounded flex items-center justify-center">
-                <span className="text-white font-bold">S</span>
-              </div>
-              <span className="font-bold">Solução</span>
-            </div>
+            <h3 className="font-bold mb-2 text-white">{business.legalName}</h3>
             <p className="text-slate-300 text-sm">
-              {business.legalName} - {business.serviceArea}
+              {business.serviceArea}
             </p>
           </div>
 

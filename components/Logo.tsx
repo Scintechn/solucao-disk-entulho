@@ -67,7 +67,7 @@ export function Logo({ size = "md", variant = "full" }: LogoProps) {
       {/* Wordmark */}
       <div className="flex flex-col leading-tight">
         <span className={`font-bold text-slate-900 ${textSize}`}>SOLUÇÃO</span>
-        <span className="text-xs font-medium text-orange-600">Disk Entulho</span>
+        <span className="text-xs font-semibold text-orange-600">DISK ENTULHO</span>
       </div>
     </div>
   );

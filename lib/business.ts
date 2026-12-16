@@ -1,7 +1,6 @@
 export const business = {
-  legalName: "Solução",
-  brandName: "Solução",
-  tagline: "Disk Entulho",
+  legalName: "Solução Disk Entulho",
+  brandName: "Solução Disk Entulho",
   siteUrl: "https://solucao-disk-entulho.vercel.app",
   taxId: "TBD", // Confirm with owner
   foundedYear: 2009, // "Mais de 15 anos" suggests ~2009
