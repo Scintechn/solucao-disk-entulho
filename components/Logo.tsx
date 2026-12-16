@@ -62,25 +62,25 @@ export function Logo({ size = "md", variant = "full" }: LogoProps) {
         {/* Icon */}
         <DumpsterIcon size={iconSize} className="text-orange-600" />
 
-        {/* Name - stacked but compact for header */}
-        <div className="flex flex-col gap-0 leading-none">
-          <span className="font-bold text-slate-900 text-sm">SOLUÇÃO</span>
-          <span className="font-bold text-orange-600 text-xs">DISK ENTULHO</span>
-        </div>
+        {/* Name - single line for header */}
+        <span className="font-bold text-slate-900 text-sm whitespace-nowrap">
+          SOLUÇÃO <span className="text-orange-600">DISK ENTULHO</span>
+        </span>
       </div>
     );
   }
 
-  // Full vertical variant
+  // Full variant - single line
   return (
     <div className="flex flex-col items-center gap-3">
       {/* Dumpster icon */}
       <DumpsterIcon size={iconSize} className="text-orange-600" />
 
-      {/* Full company name - EQUAL PROMINENCE */}
-      <div className="flex flex-col gap-0 text-center leading-tight">
-        <span className={`font-bold text-slate-900 ${textSize}`}>SOLUÇÃO</span>
-        <span className={`font-bold text-slate-900 ${textSize}`}>DISK ENTULHO</span>
+      {/* Full company name on one line */}
+      <div className="text-center">
+        <span className={`font-bold text-slate-900 ${textSize} whitespace-nowrap`}>
+          SOLUÇÃO <span className="text-orange-600">DISK ENTULHO</span>
+        </span>
       </div>
     </div>
   );
