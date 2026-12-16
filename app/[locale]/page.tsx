@@ -304,7 +304,7 @@ export default async function Page({
       </Section>
 
       {/* Reviews — Social proof with strong visual */}
-      <Section bg="slate" py="lg">
+      <Section bg="white" py="lg">
         <Container>
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-yellow-100 text-yellow-900 px-4 py-2 rounded-full mb-4">
@@ -354,10 +354,10 @@ export default async function Page({
             ))}
           </div>
 
-          <div className="bg-gradient-to-r from-orange-600 to-red-700 text-white rounded-xl p-8 text-center">
+          <div className="bg-gradient-to-r from-orange-600 to-red-700 text-white rounded-2xl p-8 text-center shadow-lg">
             <h3 className="text-2xl font-bold mb-4">Vire você também um cliente Solução</h3>
-            <p className="mb-6 text-orange-100 max-w-2xl mx-auto">
-              Junte-se a mais de 500 obras satisfeitas. Atendimento rápido, preço justo, qualidade garantida.
+            <p className="mb-6 text-orange-100 max-w-2xl mx-auto text-lg">
+              Junte-se a mais de 500 obras satisfeitas. Atendimento rápido, qualidade garantida.
             </p>
 
             <Button
