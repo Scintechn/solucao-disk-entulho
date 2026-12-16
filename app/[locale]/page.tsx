@@ -23,6 +23,7 @@ import {
   Zap as Lightning,
   Headphones,
   Award,
+  ChevronDown,
 } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -524,6 +525,54 @@ export default async function Page({
                 </div>
               </div>
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* FAQ */}
+      <Section bg="white" py="lg">
+        <Container>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-center text-red-700">
+            Ainda com dúvidas?
+          </h2>
+          <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
+            Respondemos as perguntas mais comuns sobre a locação de caçamba.
+          </p>
+
+          <div className="max-w-3xl mx-auto space-y-4">
+              {[
+                {
+                  q: "Preciso estar no local para receber a caçamba?",
+                  a: "Não é obrigatório. Basta deixar o caminho livre para o caminhão. Se precisar de um horário específico, avise pelo WhatsApp.",
+                },
+                {
+                  q: "Por quanto tempo posso ficar com a caçamba?",
+                  a: "Pelo tempo que a sua obra precisar. Assim que ela encher, é só avisar e a gente faz a retirada.",
+                },
+                {
+                  q: "Posso descartar qualquer tipo de material?",
+                  a: "Entulho de obra, madeira, gesso e sobras de reforma são bem-vindos. Tintas, óleos e produtos químicos não podem ir na caçamba.",
+                },
+                {
+                  q: "Como escolher o tamanho certo?",
+                  a: "Para reformas pequenas, a de 5 m³ costuma resolver. Se tiver dúvida, mande as medidas da obra pelo WhatsApp e indicamos a melhor opção.",
+                },
+                {
+                  q: "Existe alguma taxa além do valor combinado?",
+                  a: "Não há cobranças escondidas. Confirmamos o valor completo no orçamento, incluindo entrega e retirada.",
+                },
+              ].map((item) => (
+                <details
+                  key={item.q}
+                  className="group bg-white rounded-lg shadow-md border-l-4 border-orange-600 open:shadow-lg"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg font-bold text-slate-900 [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <ChevronDown className="w-5 h-5 shrink-0 text-orange-600 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="px-6 pb-6 leading-relaxed text-slate-600">{item.a}</p>
+                </details>
+              ))}
           </div>
         </Container>
       </Section>
