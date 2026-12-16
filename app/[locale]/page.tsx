@@ -18,6 +18,10 @@ import {
   AlertTriangle,
   Trash2,
   Leaf,
+  Shield,
+  Zap as Lightning,
+  Headphones,
+  Award,
 } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -304,33 +308,49 @@ export default async function Page({
       </Section>
 
 
-      {/* Why us — Competitive advantage */}
+      {/* Trust Badges — What we deliver */}
       <Section bg="none" py="lg" className="bg-slate-900">
         <Container>
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-center text-white">
-            {t.home.whyUs.title}
+          <h2 className="text-4xl sm:text-5xl font-bold mb-12 text-center text-white">
+            O que você pode contar conosco
           </h2>
 
-          <p className="text-center text-slate-300 mb-12 max-w-2xl mx-auto text-lg">
-            Somos diferentes porque colocamos você em primeiro lugar
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {t.home.whyUs.reasons.map((reason, idx) => (
-              <div
-                key={idx}
-                className="relative group bg-gradient-to-br from-slate-800 to-slate-700 p-6 rounded-lg border border-slate-700 hover:border-orange-600 transition-all"
-              >
-                {/* Number badge */}
-                <div className="absolute -top-4 -right-4 w-10 h-10 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
-                  {idx + 1}
-                </div>
-
-                <Zap className="w-8 h-8 text-orange-400 mb-4" />
-
-                <p className="text-white leading-relaxed text-sm">{reason}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Badge 1: Security */}
+            <div className="text-center">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-orange-600 rounded-full mb-4">
+                <Shield className="w-10 h-10 text-white" />
               </div>
-            ))}
+              <h3 className="text-lg font-bold text-white mb-2">Segurança</h3>
+              <p className="text-slate-300 text-sm">Equipamentos revisados e confiáveis</p>
+            </div>
+
+            {/* Badge 2: Speed */}
+            <div className="text-center">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-orange-600 rounded-full mb-4">
+                <Zap className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Agilidade</h3>
+              <p className="text-slate-300 text-sm">Retirada rápida e eficiente</p>
+            </div>
+
+            {/* Badge 3: Service */}
+            <div className="text-center">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-orange-600 rounded-full mb-4">
+                <Headphones className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Atendimento</h3>
+              <p className="text-slate-300 text-sm">Resposta rápida, sempre presente</p>
+            </div>
+
+            {/* Badge 4: Quality */}
+            <div className="text-center">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-orange-600 rounded-full mb-4">
+                <Award className="w-10 h-10 text-white" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Qualidade</h3>
+              <p className="text-slate-300 text-sm">Excelência em cada serviço</p>
+            </div>
           </div>
         </Container>
       </Section>
