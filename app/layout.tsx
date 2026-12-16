@@ -19,9 +19,6 @@ export const metadata: Metadata = {
   title: "Solução - Aluguel de Caçamba em Araguaína",
   description:
     "Aluguel de caçamba e container de entulho em Araguaína, TO. Mais de 15 anos de experiência. Atendimento rápido 24h.",
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export default function RootLayout({
